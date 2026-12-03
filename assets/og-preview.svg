@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="spaceBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#050814"/>
+      <stop offset="55%" stop-color="#091024"/>
+      <stop offset="100%" stop-color="#0b142b"/>
+    </linearGradient>
+    <radialGradient id="nebulaCyan" cx="20%" cy="20%" r="55%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="nebulaIndigo" cx="85%" cy="75%" r="55%">
+      <stop offset="0%" stop-color="#818cf8" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+      <path d="M 48 0 L 0 0 0 48" fill="none" stroke="#94a3b8" stroke-opacity="0.08" stroke-width="1"/>
+    </pattern>
+    <linearGradient id="strokeAccent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#spaceBg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#nebulaCyan)"/>
+  <rect width="1200" height="630" fill="url(#nebulaIndigo)"/>
+
+  <!-- Subtle outer frame -->
+  <rect x="28" y="28" width="1144" height="574" rx="22" fill="none" stroke="#38bdf8" stroke-opacity="0.22" stroke-width="1.5"/>
+
+  <!-- Left column text -->
+  <g transform="translate(80, 96)">
+    <rect x="0" y="0" width="352" height="36" rx="18" fill="#0b1224" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.2"/>
+    <circle cx="22" cy="18" r="5" fill="#34d399"/>
+    <text x="38" y="23" font-family="monospace" font-size="14" font-weight="700" letter-spacing="1.4" fill="#38bdf8">CLOUD INFRASTRUCTURE PORTFOLIO</text>
+
+    <text x="0" y="122" font-family="sans-serif" font-size="62" font-weight="700" fill="#f1f5f9">Michael S. Olivier</text>
+    <text x="0" y="176" font-family="sans-serif" font-size="34" font-weight="600" fill="#38bdf8">Cloud Engineer</text>
+
+    <text x="0" y="242" font-family="sans-serif" font-size="23" fill="#cbd5e1">Secure, Reproducible Azure Infrastructure</text>
+    <text x="0" y="274" font-family="sans-serif" font-size="23" fill="#cbd5e1">with Terraform &amp; Network Segmentation</text>
+
+    <!-- Stack Pills -->
+    <g transform="translate(0, 326)" font-family="monospace" font-size="15" font-weight="600">
+      <rect x="0" y="0" width="122" height="38" rx="8" fill="#111b33" stroke="#38bdf8" stroke-opacity="0.35"/>
+      <text x="61" y="24" text-anchor="middle" fill="#e2e8f0">Terraform</text>
+
+      <rect x="136" y="0" width="132" height="38" rx="8" fill="#111b33" stroke="#38bdf8" stroke-opacity="0.35"/>
+      <text x="202" y="24" text-anchor="middle" fill="#e2e8f0">Azure VNet</text>
+
+      <rect x="282" y="0" width="158" height="38" rx="8" fill="#111b33" stroke="#818cf8" stroke-opacity="0.4"/>
+      <text x="361" y="24" text-anchor="middle" fill="#e2e8f0">PostgreSQL 16</text>
+
+      <rect x="454" y="0" width="176" height="38" rx="8" fill="#111b33" stroke="#34d399" stroke-opacity="0.4"/>
+      <text x="542" y="24" text-anchor="middle" fill="#34d399">Zero Public SSH</text>
+    </g>
+
+    <text x="0" y="446" font-family="monospace" font-size="18" fill="#94a3b8">michaelolivier96.github.io</text>
+  </g>
+
+  <!-- Right column orbital two-tier topology visual -->
+  <g transform="translate(940, 315)">
+    <circle cx="0" cy="0" r="175" fill="none" stroke="#38bdf8" stroke-opacity="0.16" stroke-width="1.5" stroke-dasharray="6 6"/>
+    <ellipse cx="0" cy="0" rx="205" ry="86" transform="rotate(-28)" fill="none" stroke="url(#strokeAccent)" stroke-opacity="0.4" stroke-width="1.8"/>
+    <ellipse cx="0" cy="0" rx="205" ry="86" transform="rotate(28)" fill="none" stroke="url(#strokeAccent)" stroke-opacity="0.24" stroke-width="1.4"/>
+
+    <!-- Public Tier Node -->
+    <g transform="translate(-85, -88)">
+      <rect x="0" y="0" width="170" height="68" rx="12" fill="#0b1224" stroke="#38bdf8" stroke-width="1.8"/>
+      <circle cx="20" cy="22" r="5" fill="#38bdf8"/>
+      <text x="34" y="26" font-family="monospace" font-size="12" font-weight="700" fill="#38bdf8">PUBLIC TIER</text>
+      <text x="20" y="49" font-family="sans-serif" font-size="15" font-weight="600" fill="#f1f5f9">Web VM · :80</text>
+    </g>
+
+    <!-- Private TLS link -->
+    <line x1="0" y1="-20" x2="0" y2="30" stroke="#34d399" stroke-width="2.5" stroke-dasharray="5 4"/>
+    <rect x="-68" y="-6" width="136" height="22" rx="11" fill="#050814" stroke="#34d399" stroke-opacity="0.6"/>
+    <text x="0" y="9" text-anchor="middle" font-family="monospace" font-size="11" font-weight="700" fill="#34d399">PRIVATE TLS :5432</text>
+
+    <!-- Private Tier Node -->
+    <g transform="translate(-95, 30)">
+      <rect x="0" y="0" width="190" height="72" rx="12" fill="#0b1224" stroke="#818cf8" stroke-width="1.8"/>
+      <circle cx="20" cy="22" r="5" fill="#34d399"/>
+      <text x="34" y="26" font-family="monospace" font-size="12" font-weight="700" fill="#818cf8">PRIVATE SUBNET</text>
+      <text x="20" y="49" font-family="sans-serif" font-size="15" font-weight="600" fill="#f1f5f9">PostgreSQL 16 PaaS</text>
+    </g>
+
+    <!-- Satellite telemetry dots -->
+    <circle cx="-170" cy="-36" r="5" fill="#38bdf8"/>
+    <circle cx="174" cy="40" r="5" fill="#818cf8"/>
+    <circle cx="122" cy="-126" r="4" fill="#34d399"/>
+  </g>
+</svg>
