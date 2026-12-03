@@ -297,18 +297,18 @@
                   Port <code>22</code> is omitted from the Web NSG (PaaS PostgreSQL has no OS or SSH endpoint). Operator inspection and database queries run over the Azure control plane via <code>az vm run-command invoke</code>, eliminating public SSH exposure.
                 </p>
               </div>
-              <div class="card adr-card" data-adr="ADR-004">
-                <span class="card-tag card-tag--amber">// ADR-004 · Module &amp; Graph Design</span>
-                <h4>Modular Composition &amp; Implicit NSG Ordering</h4>
-                <p>
-                  Infrastructure is split into focused <code>network</code>, <code>database</code>, and <code>web</code> modules wired in root <code>main.tf</code>. Exporting subnet IDs from <code>azurerm_subnet_network_security_group_association</code> enforces implicit dependency ordering so NSGs bind before NICs or PostgreSQL attach without coarse <code>depends_on</code> blocks.
-                </p>
-              </div>
               <div class="card adr-card" data-adr="ADR-005">
-                <span class="card-tag">// ADR-005 · Cloud Reality</span>
+                <span class="card-tag card-tag--amber">// ADR-005 · Cloud Reality</span>
                 <h4>Regional Quota &amp; Provider Constraints</h4>
                 <p>
                   Switched Web VM to <code>Standard_B2as_v2</code> for available family quota, removed hardcoded <code>zone = "1"</code>, and chose <code>GP_Standard_D2s_v3</code> when Burstable v1 hit <code>RegionalAllocationFailed</code> and v2 hit provider regex Issue #33888.
+                </p>
+              </div>
+              <div class="card adr-card" data-adr="ADR-004">
+                <span class="card-tag">// ADR-004 · Module &amp; Graph Design</span>
+                <h4>Modular Composition &amp; Implicit NSG Ordering</h4>
+                <p>
+                  Infrastructure is split into focused <code>network</code>, <code>database</code>, and <code>web</code> modules wired in root <code>main.tf</code>. Exporting subnet IDs from <code>azurerm_subnet_network_security_group_association</code> enforces implicit dependency ordering so NSGs bind before NICs or PostgreSQL attach without coarse <code>depends_on</code> blocks.
                 </p>
               </div>
               <!-- ADR-CARDS:END -->
