@@ -276,13 +276,6 @@
             </p>
             <div class="grid-2 adr-grid" id="adr-cards">
               <!-- ADR-CARDS:START -->
-              <div class="card adr-card" data-adr="ADR-003">
-                <span class="card-tag">// ADR-003 · Access Posture</span>
-                <h4>Zero Public SSH Exposure</h4>
-                <p>
-                  Port <code>22</code> is intentionally closed on both NSGs. Operator inspection and database queries run over the Azure control plane via <code>az vm run-command invoke</code>, eliminating brute-force SSH exposure.
-                </p>
-              </div>
               <div class="card adr-card" data-adr="ADR-001">
                 <span class="card-tag">// ADR-001 · Database Tier</span>
                 <h4>Managed PaaS PostgreSQL vs. IaaS VM</h4>
@@ -291,14 +284,28 @@
                 </p>
               </div>
               <div class="card adr-card" data-adr="ADR-002">
-                <span class="card-tag card-tag--amber">// ADR-002 · Micro-Segmentation</span>
+                <span class="card-tag">// ADR-002 · Micro-Segmentation</span>
                 <h4>Delegated Subnet + NSG Override</h4>
                 <p>
                   Azure does not support ASGs on PostgreSQL delegated subnets, so DB NSG restricts inbound <code>5432</code> strictly to the public subnet CIDR and overrides Azure's default <code>AllowVnetInBound</code> with <code>Deny-All-Other-Inbound</code>.
                 </p>
               </div>
+              <div class="card adr-card" data-adr="ADR-003">
+                <span class="card-tag card-tag--amber">// ADR-003 · Access Posture</span>
+                <h4>Zero Public SSH Exposure</h4>
+                <p>
+                  Port <code>22</code> is omitted from the Web NSG (PaaS PostgreSQL has no OS or SSH endpoint). Operator inspection and database queries run over the Azure control plane via <code>az vm run-command invoke</code>, eliminating public SSH exposure.
+                </p>
+              </div>
+              <div class="card adr-card" data-adr="ADR-004">
+                <span class="card-tag card-tag--amber">// ADR-004 · Module &amp; Graph Design</span>
+                <h4>Modular Composition &amp; Implicit NSG Ordering</h4>
+                <p>
+                  Infrastructure is split into focused <code>network</code>, <code>database</code>, and <code>web</code> modules wired in root <code>main.tf</code>. Exporting subnet IDs from <code>azurerm_subnet_network_security_group_association</code> enforces implicit dependency ordering so NSGs bind before NICs or PostgreSQL attach without coarse <code>depends_on</code> blocks.
+                </p>
+              </div>
               <div class="card adr-card" data-adr="ADR-005">
-                <span class="card-tag card-tag--amber">// ADR-005 · Cloud Reality</span>
+                <span class="card-tag">// ADR-005 · Cloud Reality</span>
                 <h4>Regional Quota &amp; Provider Constraints</h4>
                 <p>
                   Switched Web VM to <code>Standard_B2as_v2</code> for available family quota, removed hardcoded <code>zone = "1"</code>, and chose <code>GP_Standard_D2s_v3</code> when Burstable v1 hit <code>RegionalAllocationFailed</code> and v2 hit provider regex Issue #33888.
@@ -386,6 +393,67 @@
                   <p class="proof-caption"><code>terraform destroy</code> cleanly removes every provisioned resource after verification to prevent idle spend.</p>
                 </div>
               </button>
+            </div>
+          </div>
+
+          <!-- What I Would Do Differently in Production -->
+          <div class="subblock" id="production-evolution">
+            <h3 class="subblock-title">What I Would Do Differently in Production</h3>
+            <p class="subblock-lead">
+              How I would evolve this architecture from a solo portfolio deployment into a multi-team production environment.
+            </p>
+            <div class="grid-2 improvements-grid" id="improvements-cards">
+              <!-- IMPROVEMENTS-CARDS:START -->
+              <div class="card">
+                <span class="card-tag">// 01 · Private VM Access</span>
+                <h4>Azure Bastion for Private Web VMs</h4>
+                <p>
+                  For private-IP web/app VMs (not PaaS PostgreSQL), deploy Standard Azure Bastion in a shared hub VNet with Entra ID SSH login and Defender JIT access—or use the $0/hr Bastion Developer SKU in dev/test.
+                </p>
+              </div>
+              <div class="card">
+                <span class="card-tag">// 02 · Team State</span>
+                <h4>Remote Terraform State with Locking</h4>
+                <p>
+                  Replace local state with <code>backend "azurerm"</code> on Azure Blob Storage (versioning, soft delete, and lease locking) so teams collaborate safely without state corruption.
+                </p>
+              </div>
+              <div class="card">
+                <span class="card-tag card-tag--amber">// 03 · Secrets &amp; Identity</span>
+                <h4>Passwordless Entra ID &amp; Write-Only Secrets</h4>
+                <p>
+                  Enable Microsoft Entra ID authentication (Managed Identity + Entra PIM) on PostgreSQL, or pair Key Vault with <code>administrator_password_wo</code> so plaintext passwords never enter <code>terraform.tfstate</code>.
+                </p>
+              </div>
+              <div class="card">
+                <span class="card-tag card-tag--amber">// 04 · Edge &amp; Resilience</span>
+                <h4>Application Gateway WAF &amp; Private VMSS</h4>
+                <p>
+                  Terminate HTTPS (<code>443</code>) with managed TLS certificates at an Application Gateway with WAF, placing web instances on private IPs inside an Availability-Zone-resilient VMSS.
+                </p>
+              </div>
+              <div class="card">
+                <span class="card-tag">// 05 · Observability &amp; CI/CD</span>
+                <h4>VNet Flow Logs &amp; OIDC Pipelines</h4>
+                <p>
+                  Stream VNet Flow Logs (replacing retiring NSG Flow Logs), PostgreSQL audit logs, and VM metrics to Log Analytics, paired with GitHub Actions OIDC running <code>fmt</code>, <code>validate</code>, <code>tflint</code>, and <code>trivy</code>.
+                </p>
+              </div>
+              <div class="card">
+                <span class="card-tag">// 06 · Disaster Recovery</span>
+                <h4>Vaulted Long-Term Backups (Azure Backup)</h4>
+                <p>
+                  Configure <code>azurerm_data_protection_backup_vault</code> and PostgreSQL backup policies via Terraform for immutable long-term retention plus geo-redundant DR across regions.
+                </p>
+              </div>
+              <div class="card">
+                <span class="card-tag card-tag--amber">// 07 · Configuration Hygiene</span>
+                <h4>Externalized VM Bootstrap Scripts</h4>
+                <p>
+                  Move inline <code>custom_data</code> out of HCL into dedicated <code>.sh.tftpl</code> templates loaded with <code>templatefile()</code> for proper syntax highlighting and <code>shellcheck</code> linting in CI.
+                </p>
+              </div>
+              <!-- IMPROVEMENTS-CARDS:END -->
             </div>
           </div>
         </article>

@@ -448,12 +448,20 @@ code {
   font-size: 0.96rem;
 }
 
-/* Grids & Cards (Supports dynamic ADR card additions) */
+/* Grids & Cards (Supports dynamic ADR & roadmap card additions) */
 .grid-2,
-.adr-grid {
+.adr-grid,
+.improvements-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.1rem;
+}
+
+@media (min-width: 601px) {
+  .adr-grid > .card:last-child:nth-child(odd),
+  .improvements-grid > .card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 .card {
@@ -863,6 +871,7 @@ code {
 
   .grid-2,
   .adr-grid,
+  .improvements-grid,
   .capabilities-grid,
   .proof-grid {
     grid-template-columns: 1fr;
