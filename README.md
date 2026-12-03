@@ -1,4 +1,4 @@
-# Michael S. Olivier — Cloud Engineer Portfolio
+# Michael S. Olivier — Cloud Engineering Portfolio
 
 Static portfolio website hosted on GitHub Pages at **https://michaelolivier96.github.io/**.
 

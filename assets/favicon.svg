@@ -1,16 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Michael S. Olivier monogram">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Michael S. Olivier HUD emblem">
   <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#0b1224"/>
-      <stop offset="100%" stop-color="#050814"/>
-    </linearGradient>
-    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#38bdf8"/>
-      <stop offset="100%" stop-color="#818cf8"/>
-    </linearGradient>
+    <radialGradient id="favBg" cx="50%" cy="50%" r="70%">
+      <stop offset="0%" stop-color="#0d233a"/>
+      <stop offset="100%" stop-color="#040811"/>
+    </radialGradient>
+    <radialGradient id="coreGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#e8fbff"/>
+      <stop offset="45%" stop-color="#5ce1ff"/>
+      <stop offset="100%" stop-color="#5ce1ff" stop-opacity="0"/>
+    </radialGradient>
   </defs>
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="url(#bg)" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="2"/>
-  <ellipse cx="32" cy="32" rx="22" ry="11" transform="rotate(-24 32 32)" fill="none" stroke="url(#accent)" stroke-opacity="0.55" stroke-width="2"/>
-  <circle cx="49" cy="23" r="3" fill="#34d399"/>
-  <text x="32" y="38" text-anchor="middle" font-family="sans-serif" font-weight="700" font-size="20" letter-spacing="0.5" fill="#f1f5f9">MO</text>
+
+  <!-- Chamfered HUD Frame -->
+  <polygon points="10,2 54,2 62,10 62,54 54,62 10,62 2,54 2,10" fill="url(#favBg)" stroke="#5ce1ff" stroke-opacity="0.7" stroke-width="2"/>
+  <polygon points="12,6 52,6 58,12 58,52 52,58 12,58 6,52 6,12" fill="none" stroke="#5ce1ff" stroke-opacity="0.22" stroke-width="1"/>
+
+  <!-- Outer Reticle Ring -->
+  <circle cx="32" cy="32" r="21" fill="none" stroke="#5ce1ff" stroke-opacity="0.45" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+  <!-- Intersecting Orbital Rings (Ice Cyan & Warm Amber-Gold) -->
+  <ellipse cx="32" cy="32" rx="22" ry="9" transform="rotate(-30 32 32)" fill="none" stroke="#5ce1ff" stroke-width="2"/>
+  <ellipse cx="32" cy="32" rx="22" ry="9" transform="rotate(30 32 32)" fill="none" stroke="#f4b961" stroke-opacity="0.9" stroke-width="1.8"/>
+
+  <!-- Corner Targeting Ticks -->
+  <line x1="32" y1="8" x2="32" y2="14" stroke="#5ce1ff" stroke-width="1.8"/>
+  <line x1="32" y1="50" x2="32" y2="56" stroke="#5ce1ff" stroke-width="1.8"/>
+  <line x1="8" y1="32" x2="14" y2="32" stroke="#5ce1ff" stroke-width="1.8"/>
+  <line x1="50" y1="32" x2="56" y2="32" stroke="#5ce1ff" stroke-width="1.8"/>
+
+  <!-- Holographic Core & Orbital Nodes -->
+  <circle cx="32" cy="32" r="10" fill="url(#coreGlow)"/>
+  <circle cx="32" cy="32" r="4.2" fill="#e8fbff"/>
+  <circle cx="51" cy="21" r="2.8" fill="#5ce1ff"/>
+  <circle cx="13" cy="21" r="2.8" fill="#f4b961"/>
 </svg>

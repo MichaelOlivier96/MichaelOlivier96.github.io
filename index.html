@@ -3,31 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Michael S. Olivier — Cloud Engineer</title>
-  <meta name="description" content="Cloud Engineer building secure, reproducible Azure infrastructure with Terraform, strict network segmentation, and documented architecture decisions.">
+  <title>Michael S. Olivier — Cloud Engineering</title>
+  <meta name="description" content="Designing secure, reproducible, production-aligned cloud infrastructure with Terraform.">
   <link rel="canonical" href="https://michaelolivier96.github.io/">
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
 
   <!-- OpenGraph / LinkedIn Preview Card -->
-  <meta property="og:title" content="Michael S. Olivier — Cloud Engineer">
-  <meta property="og:description" content="Secure, reproducible Azure infrastructure with Terraform: two-tier VNet segmentation, private PostgreSQL Flexible Server, zero public SSH, and live deployment proof.">
+  <meta property="og:title" content="Michael S. Olivier — Cloud Engineering">
+  <meta property="og:description" content="Designing secure, reproducible, production-aligned cloud infrastructure with Terraform.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://michaelolivier96.github.io/">
   <meta property="og:image" content="https://michaelolivier96.github.io/assets/og-preview.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Michael S. Olivier — Cloud Engineer portfolio preview">
+  <meta property="og:image:alt" content="Michael S. Olivier — Cloud Engineering portfolio preview">
 
   <!-- Twitter / X Card -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Michael S. Olivier — Cloud Engineer">
-  <meta name="twitter:description" content="Secure, reproducible Azure infrastructure with Terraform and verified network isolation.">
+  <meta name="twitter:title" content="Michael S. Olivier — Cloud Engineering">
+  <meta name="twitter:description" content="Designing secure, reproducible, production-aligned cloud infrastructure with Terraform.">
   <meta name="twitter:image" content="https://michaelolivier96.github.io/assets/og-preview.png">
 
-  <!-- Typography -->
+  <!-- Space-Age Interface & Body Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Orbitron:wght@600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -41,7 +41,7 @@
         <span>Michael S. Olivier</span>
       </a>
       <nav class="nav-links" aria-label="Primary navigation">
-        <a class="nav-link" href="#featured-project">Featured Project</a>
+        <a class="nav-link" href="#featured-project">Featured Projects</a>
         <a class="nav-link" href="#capabilities">Capabilities</a>
         <a class="btn btn-secondary btn-sm" href="https://www.linkedin.com/in/michael-s-olivier-b54710417" target="_blank" rel="noopener noreferrer">
           LinkedIn
@@ -53,47 +53,30 @@
   <main id="main-content">
     <!-- Hero Section -->
     <section class="hero" id="top">
+      <div class="hero-hud-backdrop" aria-hidden="true">
+        <svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="260" cy="260" r="230" fill="none" stroke="#5ce1ff" stroke-opacity="0.22" stroke-width="1.2"/>
+          <circle cx="260" cy="260" r="190" fill="none" stroke="#5ce1ff" stroke-opacity="0.32" stroke-width="1.4" stroke-dasharray="6 6"/>
+          <circle cx="260" cy="260" r="145" fill="none" stroke="#f4b961" stroke-opacity="0.24" stroke-width="1.2" stroke-dasharray="2 8"/>
+          <ellipse cx="260" cy="260" rx="215" ry="74" transform="rotate(-24 260 260)" fill="none" stroke="#5ce1ff" stroke-opacity="0.45" stroke-width="1.6"/>
+          <ellipse cx="260" cy="260" rx="215" ry="74" transform="rotate(26 260 260)" fill="none" stroke="#f4b961" stroke-opacity="0.45" stroke-width="1.4"/>
+          <circle cx="260" cy="260" r="14" fill="#5ce1ff" fill-opacity="0.25"/>
+          <circle cx="260" cy="260" r="5" fill="#e8f4fc"/>
+          <circle cx="445" cy="175" r="5" fill="#5ce1ff"/>
+          <circle cx="75" cy="170" r="4.5" fill="#f4b961"/>
+        </svg>
+      </div>
+
       <div class="container">
         <div class="hero-inner">
-          <div class="telemetry-pill">
-            <span class="pulse-dot" aria-hidden="true"></span>
-            <span>Azure · Terraform · Infrastructure as Code</span>
-          </div>
-
           <h1 class="hero-title">
             Michael S. Olivier
-            <span class="hero-role">Cloud Engineer</span>
+            <span class="hero-role">// Cloud Engineering</span>
           </h1>
-
+          <div class="hero-divider" aria-hidden="true"></div>
           <p class="hero-summary">
-            Designing secure, reproducible, production-aligned cloud infrastructure. I build modular Terraform architectures with strict network segmentation, private managed databases, zero public SSH exposure, and verifiable live deployment proof.
+            Designing secure, reproducible, production-aligned cloud infrastructure with Terraform.
           </p>
-
-          <div class="hero-actions">
-            <a class="btn btn-primary" href="#featured-project">Explore Featured Project</a>
-            <a class="btn btn-secondary" href="https://www.linkedin.com/in/michael-s-olivier-b54710417" target="_blank" rel="noopener noreferrer">
-              Connect on LinkedIn
-            </a>
-          </div>
-        </div>
-
-        <div class="telemetry-strip" aria-label="Key project telemetry">
-          <div class="telemetry-metric">
-            <span class="metric-value">16</span>
-            <span class="metric-label">Azure Resources Verified</span>
-          </div>
-          <div class="telemetry-metric">
-            <span class="metric-value">0</span>
-            <span class="metric-label">Public SSH / DB Ports</span>
-          </div>
-          <div class="telemetry-metric">
-            <span class="metric-value">5</span>
-            <span class="metric-label">Documented ADRs</span>
-          </div>
-          <div class="telemetry-metric">
-            <span class="metric-value">100%</span>
-            <span class="metric-label">Reproducible IaC</span>
-          </div>
         </div>
       </div>
     </section>
@@ -104,7 +87,7 @@
         <article class="case-study">
           <header class="case-header">
             <div>
-              <span class="section-kicker">Featured Case Study · Azure + Terraform</span>
+              <span class="section-kicker">// Featured Case Study · Azure + Terraform</span>
               <h2 class="section-heading" id="case-study-heading">Two-Tier Azure VNet with Terraform</h2>
               <p class="section-subtitle">
                 A modular Azure deployment isolating a public-facing Ubuntu/Nginx web server from a private VNet-delegated PostgreSQL 16 Flexible Server, built with explicit egress controls, private DNS resolution, and zero public SSH.
@@ -138,28 +121,28 @@
             </p>
             <div class="grid-2">
               <div class="card">
-                <span class="card-tag">Security &amp; Compliance</span>
+                <span class="card-tag">// Security &amp; Compliance</span>
                 <h4>Reduces Data Breach Surface</h4>
                 <p>
                   PostgreSQL runs with <code>public_network_access_enabled = false</code> inside a private delegated subnet, with zero public IP, zero public DNS resolution, and port 22 closed on the web tier.
                 </p>
               </div>
               <div class="card">
-                <span class="card-tag">Repeatability</span>
+                <span class="card-tag">// Repeatability</span>
                 <h4>Auditable, On-Demand Environments</h4>
                 <p>
                   Modular HCL (<code>network</code>, <code>database</code>, <code>web</code>) eliminates manual portal drift and spins up or tears down identical environments cleanly to prevent wasted cloud spend.
                 </p>
               </div>
               <div class="card">
-                <span class="card-tag">Operational Efficiency</span>
+                <span class="card-tag card-tag--amber">// Operational Efficiency</span>
                 <h4>Managed PaaS Over Database Maintenance</h4>
                 <p>
                   Azure Database for PostgreSQL Flexible Server removes manual OS patching, minor upgrades, TLS setup, and backup scripting compared to maintaining a self-hosted DB VM.
                 </p>
               </div>
               <div class="card">
-                <span class="card-tag">Cloud Delivery</span>
+                <span class="card-tag card-tag--amber">// Cloud Delivery</span>
                 <h4>Built Around Real Region Constraints</h4>
                 <p>
                   Diagnosed live <code>southafricanorth</code> quota limits, <code>RegionalAllocationFailed</code> capacity constraints, and provider SKU validation rules — and documented every trade-off.
@@ -219,110 +202,109 @@
               <svg viewBox="0 0 960 410" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Two-tier Azure VNet architecture diagram showing public web subnet and private delegated PostgreSQL subnet">
                 <defs>
                   <marker id="arrowCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#5ce1ff"/>
                   </marker>
-                  <marker id="arrowEmerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
-                  </marker>
-                  <marker id="arrowIndigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#818cf8"/>
+                  <marker id="arrowAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#f4b961"/>
                   </marker>
                 </defs>
 
                 <!-- Public Internet Column -->
-                <rect x="16" y="24" width="208" height="362" rx="14" fill="#0b1224" stroke="#94a3b8" stroke-opacity="0.25" stroke-dasharray="6 4"/>
-                <text x="34" y="54" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#94a3b8">PUBLIC INTERNET</text>
+                <rect x="16" y="24" width="208" height="362" rx="12" fill="#081220" stroke="#5ce1ff" stroke-opacity="0.25" stroke-dasharray="6 4"/>
+                <text x="34" y="54" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#98b4ca">PUBLIC INTERNET</text>
 
-                <rect x="34" y="84" width="172" height="78" rx="10" fill="#111b33" stroke="#38bdf8" stroke-opacity="0.5"/>
-                <text x="50" y="112" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">Web Users</text>
-                <text x="50" y="134" font-family="JetBrains Mono, monospace" font-size="12" fill="#38bdf8">HTTP :80 Allowed</text>
+                <rect x="34" y="84" width="172" height="78" rx="8" fill="#0c1a2c" stroke="#5ce1ff" stroke-opacity="0.55"/>
+                <text x="50" y="112" font-family="Rajdhani, sans-serif" font-size="16" font-weight="700" fill="#e8f4fc">WEB USERS</text>
+                <text x="50" y="134" font-family="JetBrains Mono, monospace" font-size="12" fill="#5ce1ff">HTTP :80 Allowed</text>
 
-                <rect x="34" y="198" width="172" height="92" rx="10" fill="#111b33" stroke="#818cf8" stroke-opacity="0.45"/>
-                <text x="50" y="226" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">Operator CLI</text>
-                <text x="50" y="246" font-family="JetBrains Mono, monospace" font-size="11" fill="#cbd5e1">az vm run-command</text>
-                <text x="50" y="266" font-family="JetBrains Mono, monospace" font-size="11" fill="#34d399">Port 22 SSH Closed</text>
+                <rect x="34" y="198" width="172" height="92" rx="8" fill="#0c1a2c" stroke="#f4b961" stroke-opacity="0.55"/>
+                <text x="50" y="226" font-family="Rajdhani, sans-serif" font-size="16" font-weight="700" fill="#e8f4fc">OPERATOR CLI</text>
+                <text x="50" y="246" font-family="JetBrains Mono, monospace" font-size="11" fill="#c7ddec">az vm run-command</text>
+                <text x="50" y="266" font-family="JetBrains Mono, monospace" font-size="11" fill="#f4b961">Port 22 SSH Closed</text>
 
                 <!-- Azure VNet Boundary -->
-                <rect x="258" y="18" width="686" height="374" rx="16" fill="#070d1d" stroke="#38bdf8" stroke-opacity="0.45" stroke-width="1.5"/>
-                <text x="280" y="48" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#38bdf8">AZURE VNET · 10.10.0.0/16 (southafricanorth)</text>
+                <rect x="258" y="18" width="686" height="374" rx="14" fill="#050b16" stroke="#5ce1ff" stroke-opacity="0.5" stroke-width="1.5"/>
+                <text x="280" y="48" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" fill="#5ce1ff">AZURE VNET · 10.10.0.0/16 (southafricanorth)</text>
 
                 <!-- Public Subnet -->
-                <rect x="280" y="72" width="296" height="220" rx="12" fill="#0b1224" stroke="#38bdf8" stroke-opacity="0.4"/>
-                <text x="298" y="98" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#38bdf8">PUBLIC SUBNET · 10.10.1.0/24</text>
+                <rect x="280" y="72" width="296" height="220" rx="10" fill="#081220" stroke="#5ce1ff" stroke-opacity="0.4"/>
+                <text x="298" y="98" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#5ce1ff">PUBLIC SUBNET · 10.10.1.0/24</text>
 
-                <rect x="298" y="116" width="260" height="58" rx="8" fill="#111b33" stroke="#94a3b8" stroke-opacity="0.25"/>
-                <text x="314" y="140" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#f1f5f9">Web NSG (twotier-dev-web-nsg)</text>
-                <text x="314" y="159" font-family="JetBrains Mono, monospace" font-size="11" fill="#94a3b8">Allow TCP 80 Inbound · Deny All Else</text>
+                <rect x="298" y="116" width="260" height="58" rx="8" fill="#0c1a2c" stroke="#5ce1ff" stroke-opacity="0.28"/>
+                <text x="314" y="140" font-family="Rajdhani, sans-serif" font-size="14.5" font-weight="700" fill="#e8f4fc">Web NSG (twotier-dev-web-nsg)</text>
+                <text x="314" y="159" font-family="JetBrains Mono, monospace" font-size="11" fill="#98b4ca">Allow TCP 80 Inbound · Deny All Else</text>
 
-                <rect x="298" y="190" width="260" height="84" rx="8" fill="#111b33" stroke="#38bdf8" stroke-opacity="0.65"/>
-                <text x="314" y="216" font-family="Space Grotesk, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">Web VM (Standard_B2as_v2)</text>
-                <text x="314" y="237" font-family="JetBrains Mono, monospace" font-size="11" fill="#cbd5e1">Ubuntu 24.04 + Nginx + psql</text>
-                <text x="314" y="256" font-family="JetBrains Mono, monospace" font-size="11" fill="#38bdf8">Standard Static Public IP</text>
+                <rect x="298" y="190" width="260" height="84" rx="8" fill="#0c1a2c" stroke="#5ce1ff" stroke-opacity="0.68"/>
+                <text x="314" y="216" font-family="Rajdhani, sans-serif" font-size="15.5" font-weight="700" fill="#e8f4fc">Web VM (Standard_B2as_v2)</text>
+                <text x="314" y="237" font-family="JetBrains Mono, monospace" font-size="11" fill="#c7ddec">Ubuntu 24.04 + Nginx + psql</text>
+                <text x="314" y="256" font-family="JetBrains Mono, monospace" font-size="11" fill="#5ce1ff">Standard Static Public IP</text>
 
                 <!-- Private Delegated Subnet -->
-                <rect x="626" y="72" width="296" height="220" rx="12" fill="#0b1224" stroke="#818cf8" stroke-opacity="0.45"/>
-                <text x="644" y="98" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#818cf8">PRIVATE SUBNET · 10.10.2.0/24</text>
+                <rect x="626" y="72" width="296" height="220" rx="10" fill="#081220" stroke="#f4b961" stroke-opacity="0.45"/>
+                <text x="644" y="98" font-family="JetBrains Mono, monospace" font-size="12" font-weight="700" fill="#f4b961">PRIVATE SUBNET · 10.10.2.0/24</text>
 
-                <rect x="644" y="116" width="260" height="68" rx="8" fill="#111b33" stroke="#94a3b8" stroke-opacity="0.25"/>
-                <text x="660" y="139" font-family="Space Grotesk, sans-serif" font-size="13" font-weight="700" fill="#f1f5f9">DB NSG (twotier-dev-db-nsg)</text>
-                <text x="660" y="157" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#34d399">Allow :5432 from 10.10.1.0/24 only</text>
-                <text x="660" y="173" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#94a3b8">Deny All Other Inbound · :443 Storage</text>
+                <rect x="644" y="116" width="260" height="68" rx="8" fill="#0c1a2c" stroke="#f4b961" stroke-opacity="0.32"/>
+                <text x="660" y="139" font-family="Rajdhani, sans-serif" font-size="14.5" font-weight="700" fill="#e8f4fc">DB NSG (twotier-dev-db-nsg)</text>
+                <text x="660" y="157" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5ce1ff">Allow :5432 from 10.10.1.0/24 only</text>
+                <text x="660" y="173" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#98b4ca">Deny All Other Inbound · :443 Storage</text>
 
-                <rect x="644" y="196" width="260" height="78" rx="8" fill="#111b33" stroke="#818cf8" stroke-opacity="0.65"/>
-                <text x="660" y="220" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">PostgreSQL 16 Flexible Server</text>
-                <text x="660" y="240" font-family="JetBrains Mono, monospace" font-size="11" fill="#cbd5e1">GP_Standard_D2s_v3 · Private IP 10.10.2.4</text>
-                <text x="660" y="259" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#34d399">public_network_access_enabled = false</text>
+                <rect x="644" y="196" width="260" height="78" rx="8" fill="#0c1a2c" stroke="#f4b961" stroke-opacity="0.68"/>
+                <text x="660" y="220" font-family="Rajdhani, sans-serif" font-size="15" font-weight="700" fill="#e8f4fc">PostgreSQL 16 Flexible Server</text>
+                <text x="660" y="240" font-family="JetBrains Mono, monospace" font-size="11" fill="#c7ddec">GP_Standard_D2s_v3 · Private IP 10.10.2.4</text>
+                <text x="660" y="259" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#f4b961">public_network_access_enabled = false</text>
 
                 <!-- Private DNS Zone -->
-                <rect x="280" y="314" width="642" height="58" rx="10" fill="#111b33" stroke="#34d399" stroke-opacity="0.45"/>
-                <text x="300" y="340" font-family="Space Grotesk, sans-serif" font-size="13.5" font-weight="700" fill="#f1f5f9">Azure Private DNS Zone (Linked to VNet)</text>
-                <text x="300" y="359" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#34d399">*.private.postgres.database.azure.com — Unresolvable from Internet</text>
+                <rect x="280" y="314" width="642" height="58" rx="8" fill="#0c1a2c" stroke="#5ce1ff" stroke-opacity="0.45"/>
+                <text x="300" y="340" font-family="Rajdhani, sans-serif" font-size="15" font-weight="700" fill="#e8f4fc">Azure Private DNS Zone (Linked to VNet)</text>
+                <text x="300" y="359" font-family="JetBrains Mono, monospace" font-size="11.5" fill="#5ce1ff">*.private.postgres.database.azure.com — Unresolvable from Internet</text>
 
                 <!-- Connectors -->
-                <line x1="206" y1="123" x2="294" y2="215" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowCyan)"/>
-                <line x1="206" y1="244" x2="294" y2="244" stroke="#818cf8" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrowIndigo)"/>
-                <line x1="558" y1="234" x2="640" y2="234" stroke="#34d399" stroke-width="2.4" marker-end="url(#arrowEmerald)"/>
-                <text x="599" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#34d399">TLS :5432</text>
-                <line x1="428" y1="274" x2="428" y2="310" stroke="#34d399" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arrowEmerald)"/>
+                <line x1="206" y1="123" x2="294" y2="215" stroke="#5ce1ff" stroke-width="2" marker-end="url(#arrowCyan)"/>
+                <line x1="206" y1="244" x2="294" y2="244" stroke="#f4b961" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrowAmber)"/>
+                <line x1="558" y1="234" x2="640" y2="234" stroke="#f4b961" stroke-width="2.4" marker-end="url(#arrowAmber)"/>
+                <text x="599" y="222" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="700" fill="#f4b961">TLS :5432</text>
+                <line x1="428" y1="274" x2="428" y2="310" stroke="#5ce1ff" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arrowCyan)"/>
               </svg>
             </div>
           </div>
 
           <!-- Key Engineering Decisions (ADRs) -->
-          <div class="subblock">
+          <div class="subblock" id="adr-section">
             <h3 class="subblock-title">Key Engineering Decisions</h3>
             <p class="subblock-lead">
               Every architectural trade-off is documented as an Architecture Decision Record in <code>ARCHITECTURE.md</code>.
             </p>
-            <div class="grid-2">
-              <div class="card">
-                <span class="card-tag card-tag--cyan">ADR-003 · Access Posture</span>
+            <div class="grid-2 adr-grid" id="adr-cards">
+              <!-- ADR-CARDS:START -->
+              <div class="card adr-card" data-adr="ADR-003">
+                <span class="card-tag">// ADR-003 · Access Posture</span>
                 <h4>Zero Public SSH Exposure</h4>
                 <p>
                   Port <code>22</code> is intentionally closed on both NSGs. Operator inspection and database queries run over the Azure control plane via <code>az vm run-command invoke</code>, eliminating brute-force SSH exposure.
                 </p>
               </div>
-              <div class="card">
-                <span class="card-tag card-tag--cyan">ADR-001 · Database Tier</span>
+              <div class="card adr-card" data-adr="ADR-001">
+                <span class="card-tag">// ADR-001 · Database Tier</span>
                 <h4>Managed PaaS PostgreSQL vs. IaaS VM</h4>
                 <p>
                   Because Azure retired implicit default outbound access on new VNets, a private IaaS DB VM requires a NAT Gateway (~$33/mo extra) or custom image pipeline. Managed PostgreSQL Flexible Server eliminates both.
                 </p>
               </div>
-              <div class="card">
-                <span class="card-tag card-tag--indigo">ADR-002 · Micro-Segmentation</span>
+              <div class="card adr-card" data-adr="ADR-002">
+                <span class="card-tag card-tag--amber">// ADR-002 · Micro-Segmentation</span>
                 <h4>Delegated Subnet + NSG Override</h4>
                 <p>
                   Azure does not support ASGs on PostgreSQL delegated subnets, so DB NSG restricts inbound <code>5432</code> strictly to the public subnet CIDR and overrides Azure's default <code>AllowVnetInBound</code> with <code>Deny-All-Other-Inbound</code>.
                 </p>
               </div>
-              <div class="card">
-                <span class="card-tag card-tag--indigo">ADR-005 · Cloud Reality</span>
+              <div class="card adr-card" data-adr="ADR-005">
+                <span class="card-tag card-tag--amber">// ADR-005 · Cloud Reality</span>
                 <h4>Regional Quota &amp; Provider Constraints</h4>
                 <p>
                   Switched Web VM to <code>Standard_B2as_v2</code> for available family quota, removed hardcoded <code>zone = "1"</code>, and chose <code>GP_Standard_D2s_v3</code> when Burstable v1 hit <code>RegionalAllocationFailed</code> and v2 hit provider regex Issue #33888.
                 </p>
               </div>
+              <!-- ADR-CARDS:END -->
             </div>
           </div>
 
@@ -413,7 +395,7 @@
     <!-- Core Cloud Capabilities -->
     <section class="section" id="capabilities" aria-labelledby="capabilities-heading">
       <div class="container">
-        <span class="section-kicker">Core Engineering Focus</span>
+        <span class="section-kicker">// Core Engineering Focus</span>
         <h2 class="section-heading" id="capabilities-heading">Hands-On Cloud Capabilities</h2>
         <p class="section-subtitle">
           Focused on building verifiable, security-first Azure infrastructure rather than manual click-ops.
@@ -421,28 +403,28 @@
 
         <div class="capabilities-grid">
           <div class="card">
-            <span class="card-tag card-tag--cyan">01 · Infrastructure as Code</span>
+            <span class="card-tag">// 01 · Infrastructure as Code</span>
             <h4>Modular Terraform Architecture</h4>
             <p>
               Composable child modules, strict input validations, sensitive variable handling, implicit dependency wiring, and clean lifecycle management from plan to destroy.
             </p>
           </div>
           <div class="card">
-            <span class="card-tag">02 · Cloud Networking &amp; Security</span>
+            <span class="card-tag card-tag--amber">// 02 · Cloud Networking &amp; Security</span>
             <h4>Zero-Trust Subnet Segmentation</h4>
             <p>
               Azure VNet design, NSG rule precedence hardening, Private DNS Zones, subnet delegation, and eliminating unnecessary public ports like SSH.
             </p>
           </div>
           <div class="card">
-            <span class="card-tag card-tag--indigo">03 · Linux &amp; Cloud Automation</span>
+            <span class="card-tag card-tag--amber">// 03 · Linux &amp; Cloud Automation</span>
             <h4>Control-Plane Operations &amp; CLI</h4>
             <p>
               Ubuntu cloud-init bootstrapping, Azure CLI quota/SKU discovery, remote command execution without SSH, and automated deployment via GitHub Actions.
             </p>
           </div>
           <div class="card">
-            <span class="card-tag card-tag--cyan">04 · Technical Communication</span>
+            <span class="card-tag">// 04 · Technical Communication</span>
             <h4>Architecture Decision Records</h4>
             <p>
               Clear cost, security, and operational trade-off documentation (ADRs) paired with reproducible verification playbooks for engineering teams.
