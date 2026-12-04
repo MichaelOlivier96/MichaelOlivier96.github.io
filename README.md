@@ -1,12 +1,18 @@
 # Michael S. Olivier — Cloud Engineering Portfolio
 
-Static portfolio website hosted on GitHub Pages at **https://michaelolivier96.github.io/**.
+Live site: **[https://michaelolivier96.github.io/](https://michaelolivier96.github.io/)**
 
-Built with zero-dependency HTML, CSS, and vanilla JavaScript and deployed automatically via GitHub Actions (`.github/workflows/deploy.yml`).
+A static cloud engineering portfolio showcasing infrastructure-as-code projects, architecture decision records (ADRs), and live deployment verification.
 
-## Featured Project
+## Featured Projects
 
-- **[Two-Tier Azure VNet with Terraform](https://github.com/MichaelOlivier96/azure-two-tier-vnet)** — Modular Azure infrastructure deploying a public Nginx web tier and a private VNet-delegated PostgreSQL 16 Flexible Server with zero public SSH exposure.
+- **[Two-Tier Azure VNet with Terraform](https://github.com/MichaelOlivier96/azure-two-tier-vnet)** — Modular Azure infrastructure isolating a public Nginx web tier from a private VNet-delegated PostgreSQL 16 Flexible Server, with zero public SSH exposure, explicit egress controls, and verified end-to-end deployment proof.
+
+## Architecture & Stack
+
+- **Static frontend:** Zero-dependency semantic HTML, CSS, and vanilla JavaScript.
+- **Deployment:** Automated CI/CD to GitHub Pages via GitHub Actions (`.github/workflows/deploy.yml`).
+- **Link previews:** Custom `1200×630` OpenGraph card (`assets/og-preview.png`) for LinkedIn and social sharing.
 
 ## Local Preview
 
@@ -14,15 +20,8 @@ Built with zero-dependency HTML, CSS, and vanilla JavaScript and deployed automa
 python3 -m http.server 8000
 ```
 
-Then open `http://localhost:8000` in your browser.
+Open `http://localhost:8000` in your browser.
 
-## Enabling the Unlisted YouTube Walkthrough
+## Connect
 
-1. Upload your walkthrough video to YouTube as **Unlisted** (not *Private*, so portfolio visitors can play it).
-2. Open `index.html` and locate the `VIDEO WALKTHROUGH` comment inside the `#featured-project` section.
-3. Uncomment the block and replace `YOUR_YOUTUBE_VIDEO_ID` with your video's ID (the characters after `v=` or `youtu.be/`).
-4. Commit and push to `main` — GitHub Actions redeploys automatically.
-
-## Adding Future Projects
-
-Add a new project card or deep-dive `<article>` section in `index.html`, place any screenshots under `assets/screenshots/`, and push to `main`.
+- [LinkedIn](https://www.linkedin.com/in/michael-s-olivier-b54710417)
