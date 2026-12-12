@@ -75,19 +75,443 @@
           </h1>
           <div class="hero-divider" aria-hidden="true"></div>
           <p class="hero-summary">
-            Designing secure, reproducible, production-aligned cloud infrastructure with Terraform.
+            Designing secure, reproducible, production-aligned cloud infrastructure and DevSecOps pipelines with Terraform.
           </p>
         </div>
       </div>
     </section>
 
-    <!-- Featured Deep-Dive Case Study -->
-    <section class="section" id="featured-project" aria-labelledby="case-study-heading">
+    <!-- Featured Case Studies (Project Switcher) -->
+    <section class="section" id="featured-project" aria-label="Featured cloud engineering projects">
       <div class="container">
-        <article class="case-study">
+        <div class="project-switcher" role="tablist" aria-label="Select featured project">
+          <button
+            type="button"
+            class="project-tab"
+            id="tab-cicd"
+            role="tab"
+            aria-selected="true"
+            aria-controls="panel-cicd"
+            tabindex="0"
+            data-project="cicd"
+          >
+            <span class="project-tab-index">// 02 · CI/CD &amp; DevSecOps</span>
+            <span class="project-tab-title">Azure Terraform CI/CD Pipeline</span>
+            <span class="project-tab-meta">Keyless OIDC · Dual UAMIs · Trivy &amp; Checkov</span>
+          </button>
+
+          <button
+            type="button"
+            class="project-tab"
+            id="tab-vnet"
+            role="tab"
+            aria-selected="false"
+            aria-controls="panel-vnet"
+            tabindex="-1"
+            data-project="vnet"
+          >
+            <span class="project-tab-index">// 01 · Cloud Networking</span>
+            <span class="project-tab-title">Two-Tier Azure VNet</span>
+            <span class="project-tab-meta">Modular Terraform · Private PostgreSQL 16 · Zero SSH</span>
+          </button>
+        </div>
+
+        <!-- Project 02: Azure Terraform CI/CD & DevSecOps Pipeline -->
+        <article class="case-study" id="panel-cicd" role="tabpanel" aria-labelledby="tab-cicd">
           <header class="case-header">
             <div>
-              <span class="section-kicker">// Featured Case Study · Azure + Terraform</span>
+              <span class="section-kicker">// Featured Case Study 02 · Azure + GitHub Actions DevSecOps</span>
+              <h2 class="section-heading" id="cicd-case-study-heading">Azure Terraform CI/CD &amp; DevSecOps Pipeline</h2>
+              <p class="section-subtitle">
+                Auditable, zero-secret GitHub Actions governance layer for Azure Terraform deployments using keyless OIDC with immutable subject claims, dual least-privilege Managed Identities, Entra-only remote state, ephemeral Key Vault secrets, dual IaC security gates, and scheduled drift detection.
+              </p>
+              <ul class="pill-list" aria-label="Technology stack">
+                <li class="pill">Terraform 1.15.9</li>
+                <li class="pill">GitHub Actions OIDC</li>
+                <li class="pill">Dual Managed Identities</li>
+                <li class="pill">Entra-Only Blob State</li>
+                <li class="pill">Key Vault Ephemeral (_wo)</li>
+                <li class="pill">Trivy + Checkov + TFLint</li>
+                <li class="pill">Drift Detection</li>
+              </ul>
+            </div>
+
+            <div class="case-links">
+              <a class="btn btn-primary btn-sm" href="https://github.com/MichaelOlivier96/azure-terraform-cicd" target="_blank" rel="noopener noreferrer">
+                View Code on GitHub
+              </a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/MichaelOlivier96/azure-terraform-cicd/blob/main/ARCHITECTURE.md" target="_blank" rel="noopener noreferrer">
+                Read Architecture Decisions
+              </a>
+            </div>
+          </header>
+
+          <!-- Business Outcomes -->
+          <div class="subblock">
+            <h3 class="subblock-title">Business Problem &amp; Outcomes</h3>
+            <p class="subblock-lead">
+              Manual local Terraform runs rely on long-lived credentials, risk state corruption, and leave security posture unchecked before cloud changes go live.
+            </p>
+            <div class="grid-2">
+              <div class="card">
+                <span class="card-tag">// Zero Static Secrets</span>
+                <h4>Keyless OIDC &amp; Zero-State Passwords</h4>
+                <p>
+                  Short-lived OIDC JWTs replace Service Principal secrets, while Terraform <code>ephemeral</code> Key Vault reads and write-only (<code>_wo</code>) arguments keep <code>terraform.tfstate</code> password-free.
+                </p>
+              </div>
+              <div class="card">
+                <span class="card-tag">// Separation of Duties</span>
+                <h4>Read-Only Plan vs. Gated Production Apply</h4>
+                <p>
+                  Pull requests authenticate as <code>uami-tfcicd-plan</code> (<code>Reader</code>); only manual <code>production</code> Environment approval unlocks <code>uami-tfcicd-apply</code> (<code>Contributor</code>).
+                </p>
+              </div>
+              <div class="card">
+                <span class="card-tag card-tag--amber">// Shift-Left Security</span>
+                <h4>Automated Gates Block Misconfigurations</h4>
+                <p>
+                  <code>fmt</code>, <code>validate</code>, <code>tflint</code>, <code>trivy</code>, and <code>checkov</code> fail closed before Azure login, posting one sticky PR comment and blocking unsafe merges via Branch Rulesets.
+                </p>
+              </div>
+              <div class="card">
+                <span class="card-tag card-tag--amber">// FinOps &amp; Auditability</span>
+                <h4>Drift Alerts &amp; Two-Stage $0 Teardown</h4>
+                <p>
+                  Shared <code>terraform-prod</code> concurrency prevents state collisions, <code>-detailed-exitcode</code> flags Click-Ops drift, and gated teardown + <code>teardown.sh</code> return spend to <code>$0/mo</code>.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Architecture Video Walkthrough (uncomment and set YouTube video ID once recorded)
+          <div class="subblock" id="cicd-video-walkthrough">
+            <h3 class="subblock-title">Architecture Video Walkthrough</h3>
+            <p class="subblock-lead">
+              A concise walkthrough covering OIDC immutable subjects, dual UAMI separation, Entra-only remote state, DevSecOps gates, drift detection, and gated teardown.
+            </p>
+            <div class="video-frame">
+              <button
+                type="button"
+                class="video-facade"
+                data-video-id="YOUR_YOUTUBE_VIDEO_ID"
+                data-video-title="Azure Terraform CI/CD &amp; DevSecOps Pipeline — Architecture Walkthrough"
+                aria-label="Play Azure Terraform CI/CD architecture walkthrough video"
+              >
+                <img
+                  class="video-thumb"
+                  src="https://i.ytimg.com/vi/YOUR_YOUTUBE_VIDEO_ID/hqdefault.jpg"
+                  alt=""
+                  loading="lazy"
+                >
+                <span class="video-play-btn" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M8 5v14l11-7z"/>
+                  </svg>
+                </span>
+                <span class="video-facade-label">// Watch Walkthrough (YouTube)</span>
+              </button>
+            </div>
+          </div>
+          -->
+
+          <!-- CI/CD & OIDC Architecture Blueprint Diagram -->
+          <div class="subblock">
+            <h3 class="subblock-title">CI/CD &amp; OIDC Trust Blueprint</h3>
+            <p class="subblock-lead">
+              Cryptographically scoped GitHub OIDC claims paired with dual Resource Group boundaries and shared <code>terraform-prod</code> serialization.
+            </p>
+            <div class="diagram-frame">
+              <svg viewBox="0 0 960 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Azure Terraform CI/CD pipeline architecture diagram showing GitHub Actions workflows, OIDC subject claims, dual managed identities, bootstrap state storage, Key Vault, and workload resource group">
+                <defs>
+                  <marker id="arrowCyanCicd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#5ce1ff"/>
+                  </marker>
+                  <marker id="arrowAmberCicd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+                    <path d="M 0 1 L 10 5 L 0 9 z" fill="#f4b961"/>
+                  </marker>
+                </defs>
+
+                <!-- Column 1: GitHub Actions -->
+                <rect x="16" y="20" width="250" height="390" rx="12" fill="#081220" stroke="#5ce1ff" stroke-opacity="0.45"/>
+                <text x="32" y="48" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#5ce1ff">GITHUB ACTIONS (PUBLIC REPO)</text>
+
+                <rect x="32" y="68" width="218" height="92" rx="8" fill="#0c1a2c" stroke="#5ce1ff" stroke-opacity="0.55"/>
+                <text x="46" y="92" font-family="Rajdhani, sans-serif" font-size="15" font-weight="700" fill="#e8f4fc">PR / Push Validate &amp; Plan</text>
+                <text x="46" y="112" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#c7ddec">fmt · validate · tflint</text>
+                <text x="46" y="129" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#c7ddec">trivy · checkov · sticky plan</text>
+                <text x="46" y="147" font-family="JetBrains Mono, monospace" font-size="10" fill="#5ce1ff">sub: pull_request / main</text>
+
+                <rect x="32" y="176" width="218" height="62" rx="8" fill="#0c1a2c" stroke="#5ce1ff" stroke-opacity="0.35"/>
+                <text x="46" y="200" font-family="Rajdhani, sans-serif" font-size="15" font-weight="700" fill="#e8f4fc">Scheduled Drift Check</text>
+                <text x="46" y="221" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#98b4ca">cron + dispatch · exit code 2</text>
+
+                <rect x="32" y="256" width="218" height="136" rx="8" fill="#0c1a2c" stroke="#f4b961" stroke-opacity="0.6"/>
+                <text x="46" y="280" font-family="Rajdhani, sans-serif" font-size="15" font-weight="700" fill="#e8f4fc">Production Gate (Manual)</text>
+                <text x="46" y="301" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#f4b961">environment: production</text>
+                <text x="46" y="320" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#c7ddec">1. Merge to main -&gt; apply</text>
+                <text x="46" y="338" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#c7ddec">2. confirm=destroy -&gt; teardown</text>
+                <text x="46" y="357" font-family="JetBrains Mono, monospace" font-size="10" fill="#98b4ca">Shared group: terraform-prod</text>
+                <text x="46" y="375" font-family="JetBrains Mono, monospace" font-size="10" fill="#f4b961">sub: environment:production</text>
+
+                <!-- Column 2: Bootstrap Resource Group -->
+                <rect x="308" y="20" width="352" height="390" rx="12" fill="#050b16" stroke="#5ce1ff" stroke-opacity="0.45"/>
+                <text x="326" y="48" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#5ce1ff">BOOTSTRAP RG · tfcicd-bootstrap-rg</text>
+
+                <rect x="326" y="70" width="316" height="84" rx="8" fill="#0c1a2c" stroke="#5ce1ff" stroke-opacity="0.65"/>
+                <text x="342" y="95" font-family="Rajdhani, sans-serif" font-size="15.5" font-weight="700" fill="#e8f4fc">uami-tfcicd-plan (OIDC)</text>
+                <text x="342" y="115" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5ce1ff">RG: Reader · Blob: Contributor</text>
+                <text x="342" y="134" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#98b4ca">KV: Reader + Secrets User</text>
+
+                <rect x="326" y="170" width="316" height="88" rx="8" fill="#0c1a2c" stroke="#5ce1ff" stroke-opacity="0.35"/>
+                <text x="342" y="194" font-family="Rajdhani, sans-serif" font-size="15" font-weight="700" fill="#e8f4fc">Entra-Only Remote State + Key Vault</text>
+                <text x="342" y="214" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#c7ddec">Blob Storage (shared keys disabled)</text>
+                <text x="342" y="233" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5ce1ff">KV RBAC -&gt; ephemeral db-admin-password</text>
+
+                <rect x="326" y="274" width="316" height="118" rx="8" fill="#0c1a2c" stroke="#f4b961" stroke-opacity="0.68"/>
+                <text x="342" y="300" font-family="Rajdhani, sans-serif" font-size="15.5" font-weight="700" fill="#e8f4fc">uami-tfcicd-apply (OIDC)</text>
+                <text x="342" y="320" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#f4b961">RG: Contributor · Blob: Contributor</text>
+                <text x="342" y="339" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#98b4ca">KV: Reader + Secrets User</text>
+                <text x="342" y="359" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#c7ddec">Immutable Owner/Repo OIDC Match</text>
+                <text x="342" y="377" font-family="JetBrains Mono, monospace" font-size="10" fill="#f4b961">Write-Only _wo Password Injection</text>
+
+                <!-- Column 3: Workload Resource Group -->
+                <rect x="702" y="20" width="242" height="390" rx="12" fill="#081220" stroke="#f4b961" stroke-opacity="0.5"/>
+                <text x="718" y="48" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="700" fill="#f4b961">WORKLOAD RG · twotier-dev-rg</text>
+
+                <rect x="718" y="76" width="210" height="72" rx="8" fill="#0c1a2c" stroke="#5ce1ff" stroke-opacity="0.35"/>
+                <text x="734" y="101" font-family="Rajdhani, sans-serif" font-size="14.5" font-weight="700" fill="#e8f4fc">Pre-Created via Bootstrap</text>
+                <text x="734" y="121" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#5ce1ff">data.azurerm_resource_group</text>
+                <text x="734" y="137" font-family="JetBrains Mono, monospace" font-size="10" fill="#98b4ca">True RG-Scoped Least Privilege</text>
+
+                <rect x="718" y="168" width="210" height="224" rx="8" fill="#0c1a2c" stroke="#f4b961" stroke-opacity="0.55"/>
+                <text x="734" y="194" font-family="Rajdhani, sans-serif" font-size="15" font-weight="700" fill="#e8f4fc">15 Managed Resources</text>
+                <text x="734" y="218" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#c7ddec">• VNet 10.10.0.0/16</text>
+                <text x="734" y="238" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#c7ddec">• Public &amp; Private Subnets</text>
+                <text x="734" y="258" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#c7ddec">• Web &amp; DB NSGs (No SSH)</text>
+                <text x="734" y="278" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#c7ddec">• Ubuntu 24.04 Nginx VM</text>
+                <text x="734" y="298" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#c7ddec">• Private PostgreSQL 16</text>
+                <text x="734" y="318" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#c7ddec">• Private DNS Zone + Link</text>
+                <text x="734" y="346" font-family="JetBrains Mono, monospace" font-size="10" fill="#5ce1ff">Live State Migrated -&gt;</text>
+                <text x="734" y="364" font-family="JetBrains Mono, monospace" font-size="10" fill="#f4b961">Zero State Passwords (_wo)</text>
+
+                <!-- Connectors -->
+                <line x1="250" y1="112" x2="322" y2="112" stroke="#5ce1ff" stroke-width="2" marker-end="url(#arrowCyanCicd)"/>
+                <line x1="250" y1="207" x2="322" y2="132" stroke="#5ce1ff" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrowCyanCicd)"/>
+                <line x1="250" y1="332" x2="322" y2="332" stroke="#f4b961" stroke-width="2.2" marker-end="url(#arrowAmberCicd)"/>
+
+                <line x1="642" y1="112" x2="714" y2="210" stroke="#5ce1ff" stroke-width="1.8" stroke-dasharray="5 4" marker-end="url(#arrowCyanCicd)"/>
+                <line x1="642" y1="332" x2="714" y2="280" stroke="#f4b961" stroke-width="2.4" marker-end="url(#arrowAmberCicd)"/>
+                <text x="674" y="270" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" fill="#f4b961">Apply</text>
+              </svg>
+            </div>
+          </div>
+
+          <!-- Key Engineering Decisions (ADRs 001-008) -->
+          <div class="subblock" id="cicd-adr-section">
+            <h3 class="subblock-title">Key Engineering Decisions</h3>
+            <p class="subblock-lead">
+              Every CI/CD, identity, secret, and security-gate trade-off is documented in <code>ARCHITECTURE.md</code> (ADRs 001&ndash;008).
+            </p>
+            <div class="grid-2 adr-grid">
+              <div class="card adr-card" data-adr="ADR-001">
+                <span class="card-tag">// ADR-001 · Keyless Auth</span>
+                <h4>GitHub OIDC &amp; Immutable Subject Claims</h4>
+                <p>
+                  Authenticates via <code>azure/login@v2</code> and <code>ARM_USE_OIDC=true</code> with zero client secrets, dynamically resolving GitHub&rsquo;s numeric owner/repo IDs (<code>repo:owner@id/repo@id:...</code>) to eliminate repo-jacking and <code>AADSTS700213</code> drift.
+                </p>
+              </div>
+              <div class="card adr-card" data-adr="ADR-002">
+                <span class="card-tag">// ADR-002 · Least Privilege</span>
+                <h4>Dual UAMIs &amp; Public-Repo Fork Safety</h4>
+                <p>
+                  Splits read-only <code>uami-tfcicd-plan</code> (needs <code>Storage Blob Data Contributor</code> strictly for state lease locks) from <code>uami-tfcicd-apply</code> (locked to <code>environment:production</code>), using <code>pull_request</code>—never <code>pull_request_target</code>.
+                </p>
+              </div>
+              <div class="card adr-card" data-adr="ADR-003">
+                <span class="card-tag card-tag--amber">// ADR-003 · CAF Boundary</span>
+                <h4>Pre-Created RG &amp; Data Source Consumption</h4>
+                <p>
+                  <code>bootstrap/setup.sh</code> pre-creates <code>twotier-dev-rg</code> so Terraform switches to <code>data "azurerm_resource_group"</code> (15 managed resources), eliminating subscription-wide <code>Contributor</code> permissions on CI/CD.
+                </p>
+              </div>
+              <div class="card adr-card" data-adr="ADR-004">
+                <span class="card-tag">// ADR-004 · Remote State</span>
+                <h4>Entra-Only Blob State &amp; Live Migration</h4>
+                <p>
+                  Partial config in <code>backend.tf</code> (<code>use_azuread_auth = true</code>) pairs with <code>--allow-shared-key-access false</code>, TLS 1.2, blob versioning, and 7-day soft delete—proven via live <code>terraform init -migrate-state</code> of 15 active resources.
+                </p>
+              </div>
+              <div class="card adr-card" data-adr="ADR-005">
+                <span class="card-tag card-tag--amber">// ADR-005 · Zero-State Secrets</span>
+                <h4>Ephemeral Key Vault &amp; Write-Only (_wo) Args</h4>
+                <p>
+                  Terraform 1.15.9 reads <code>db-admin-password</code> via <code>ephemeral "azurerm_key_vault_secret"</code> into <code>administrator_password_wo</code>, leaving <code>"administrator_password": null</code> in remote state while <code>SSH_PUBLIC_KEY</code> stays in <code>vars</code>.
+                </p>
+              </div>
+              <div class="card adr-card" data-adr="ADR-006">
+                <span class="card-tag">// ADR-006 · Defense in Depth</span>
+                <h4>Dual Scanners &amp; Sticky PR Comments</h4>
+                <p>
+                  Running both <code>trivy</code> and <code>checkov</code> proved vital when Checkov (<code>CKV_AZURE_10</code>) blocked an insecure SSH port <code>22</code> test rule even after <code>AVD-AZU-0047</code> was scoped out for HTTP <code>:80</code>, updating one sticky PR comment in-place.
+                </p>
+              </div>
+              <div class="card adr-card" data-adr="ADR-007">
+                <span class="card-tag card-tag--amber">// ADR-007 · Lifecycle Control</span>
+                <h4>Serialized Workflows &amp; Two-Stage Teardown</h4>
+                <p>
+                  Shared <code>concurrency: terraform-prod</code> serializes PR checks, applies, drift runs (<code>-detailed-exitcode</code>), and gated <code>terraform-destroy.yml</code> before <code>bootstrap/teardown.sh</code> resets Azure spend to <code>$0/mo</code>.
+                </p>
+              </div>
+              <div class="card adr-card" data-adr="ADR-008">
+                <span class="card-tag">// ADR-008 · Platform Choice</span>
+                <h4>GitHub Actions vs. Azure DevOps</h4>
+                <p>
+                  Chose GitHub Actions for unified public-repo PR checks, Rulesets, Environment approvals, and raw OIDC <code>sub</code> transparency—while documenting when Azure DevOps wins for private enterprise Boards/ServiceNow gates.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Verified Live Pipeline Proof Gallery -->
+          <div class="subblock">
+            <h3 class="subblock-title">Verified Live Pipeline Proof</h3>
+            <p class="subblock-lead">
+              Captured across live bootstrap, state migration, PR gate blocking, gated production rollout, drift detection, and CI/CD teardown (click any screenshot to inspect full size).
+            </p>
+            <div class="proof-grid">
+              <button type="button" class="proof-card">
+                <div class="proof-thumb">
+                  <img src="assets/screenshots/cicd/04-azure-remote-state.png" alt="Azure CLI output listing the Entra-only tfstate blob with versioning enabled and shared keys disabled" loading="lazy">
+                  <span class="proof-zoom">Inspect</span>
+                </div>
+                <div class="proof-body">
+                  <span class="proof-step">01 · Entra-Only Remote State</span>
+                  <h4 class="proof-title">Live Migrated State &amp; Versioning</h4>
+                  <p class="proof-caption">15 live resources migrated from local state to Azure Blob Storage under <code>--auth-mode login</code> with immutable versioning.</p>
+                </div>
+              </button>
+
+              <button type="button" class="proof-card">
+                <div class="proof-thumb">
+                  <img src="assets/screenshots/cicd/05-pr-failed-checks.png" alt="Pull request sticky comment showing Terraform fmt and Checkov failing on insecure SSH port 22 and blocking merge" loading="lazy">
+                  <span class="proof-zoom">Inspect</span>
+                </div>
+                <div class="proof-body">
+                  <span class="proof-step">02 · Security Gate Blocked</span>
+                  <h4 class="proof-title">Checkov &amp; fmt Block Unsafe PR</h4>
+                  <p class="proof-caption">Deliberate port <code>22</code> violation triggers Checkov <code>CKV_AZURE_10</code> and <code>fmt</code>, skips OIDC login, and blocks merge to <code>main</code>.</p>
+                </div>
+              </button>
+
+              <button type="button" class="proof-card">
+                <div class="proof-thumb">
+                  <img src="assets/screenshots/cicd/06-pr-sticky-plan.png" alt="Updated sticky pull request comment with all six gates passed and collapsible Terraform plan output" loading="lazy">
+                  <span class="proof-zoom">Inspect</span>
+                </div>
+                <div class="proof-body">
+                  <span class="proof-step">03 · In-Place Sticky Plan</span>
+                  <h4 class="proof-title">Green Checks &amp; Tag-Only Diff</h4>
+                  <p class="proof-caption">Fix updates the exact same PR comment in-place with <code>0 to add, 9 to change, 0 to destroy</code>, unblocking merge.</p>
+                </div>
+              </button>
+
+              <button type="button" class="proof-card">
+                <div class="proof-thumb">
+                  <img src="assets/screenshots/cicd/07-prod-approval-gate.png" alt="GitHub Actions production Environment waiting for manual reviewer approval before OIDC apply" loading="lazy">
+                  <span class="proof-zoom">Inspect</span>
+                </div>
+                <div class="proof-body">
+                  <span class="proof-step">04 · Manual Approval Gate</span>
+                  <h4 class="proof-title">Production Gate Before OIDC Mint</h4>
+                  <p class="proof-caption"><code>environment: production</code> pauses execution before minting the <code>uami-tfcicd-apply</code> OIDC token for rollout.</p>
+                </div>
+              </button>
+
+              <button type="button" class="proof-card">
+                <div class="proof-thumb">
+                  <img src="assets/screenshots/cicd/08-drift-detection.png" alt="GitHub Actions Job Summary flagging out-of-band Click-Ops VNet tag drift with exit code 2" loading="lazy">
+                  <span class="proof-zoom">Inspect</span>
+                </div>
+                <div class="proof-body">
+                  <span class="proof-step">05 · Live Drift Alert</span>
+                  <h4 class="proof-title">Exit Code 2 Catches Click-Ops</h4>
+                  <p class="proof-caption">Out-of-band tag added via Azure CLI is caught by <code>terraform plan -detailed-exitcode</code> with secrets masked (<code>***</code>).</p>
+                </div>
+              </button>
+
+              <button type="button" class="proof-card">
+                <div class="proof-thumb">
+                  <img src="assets/screenshots/cicd/09-gated-destroy.png" alt="Gated terraform-destroy workflow paused behind production approval to tear down 15 resources cleanly" loading="lazy">
+                  <span class="proof-zoom">Inspect</span>
+                </div>
+                <div class="proof-body">
+                  <span class="proof-step">06 · Gated CI/CD Teardown</span>
+                  <h4 class="proof-title">Audited Destroy + $0 Cleanup</h4>
+                  <p class="proof-caption"><code>confirm=destroy</code> + manual approval tear down all 15 resources in CI before <code>teardown.sh</code> removes bootstrap RGs.</p>
+                </div>
+              </button>
+            </div>
+          </div>
+
+          <!-- What I Would Do Differently in Production -->
+          <div class="subblock" id="cicd-production-evolution">
+            <h3 class="subblock-title">What I Would Do Differently in Production</h3>
+            <p class="subblock-lead">
+              Enterprise hardening upgrades intentionally deferred outside a free-tier, single-subscription public portfolio scope.
+            </p>
+            <div class="grid-2 improvements-grid">
+              <div class="card">
+                <span class="card-tag">// 01 · Passwordless DB Auth</span>
+                <h4>Microsoft Entra ID PostgreSQL Auth</h4>
+                <p>
+                  Move from Option B Key Vault write-only passwords to Option C passwordless Entra ID authentication (<code>active_directory_auth_enabled = true</code>, <code>password_auth_enabled = false</code>) with Managed Identities.
+                </p>
+              </div>
+              <div class="card">
+                <span class="card-tag">// 02 · Just-In-Time Access</span>
+                <h4>Microsoft Entra PIM for Bootstrap</h4>
+                <p>
+                  Replace standing operator RBAC when running <code>bootstrap/setup.sh</code> with time-boxed, justification-audited Microsoft Entra Privileged Identity Management (PIM) activation.
+                </p>
+              </div>
+              <div class="card">
+                <span class="card-tag card-tag--amber">// 03 · Landing Zones</span>
+                <h4>Multi-Subscription CAF Promotion</h4>
+                <p>
+                  Promote <code>dev</code> &rarr; <code>staging</code> &rarr; <code>prod</code> across isolated subscriptions with dedicated remote state accounts, Azure Policy-as-Code (tag/location enforcement), and team approvers.
+                </p>
+              </div>
+              <div class="card">
+                <span class="card-tag card-tag--amber">// 04 · Private Network CI</span>
+                <h4>Private Endpoints + Self-Hosted Runners</h4>
+                <p>
+                  Disable public endpoints on Key Vault and <code>tfstate</code> Storage using Private Endpoints accessed by ephemeral Container Apps / VMSS runners inside the hub VNet.
+                </p>
+              </div>
+              <div class="card">
+                <span class="card-tag">// 05 · Supply Chain</span>
+                <h4>Commit-SHA Pinning &amp; SARIF Uploads</h4>
+                <p>
+                  Pin all third-party GitHub Actions to 40-character immutable commit SHAs (updated via Dependabot) and upload Trivy/Checkov SARIF results to GitHub Code Scanning.
+                </p>
+              </div>
+              <div class="card">
+                <span class="card-tag">// 06 · Exact Plan Replay</span>
+                <h4>Artifact-Backed Saved Plans (<code>tfplan</code>)</h4>
+                <p>
+                  On private enterprise repos, run <code>terraform plan -out=tfplan</code> and pass the signed artifact to <code>terraform apply tfplan</code> to eliminate TOCTOU drift between review and rollout.
+                </p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 01: Two-Tier Azure VNet with Terraform -->
+        <article class="case-study" id="panel-vnet" role="tabpanel" aria-labelledby="tab-vnet" hidden>
+          <header class="case-header">
+            <div>
+              <span class="section-kicker">// Featured Case Study 01 · Azure + Terraform</span>
               <h2 class="section-heading" id="case-study-heading">Two-Tier Azure VNet with Terraform</h2>
               <p class="section-subtitle">
                 A modular Azure deployment isolating a public-facing Ubuntu/Nginx web server from a private VNet-delegated PostgreSQL 16 Flexible Server, built with explicit egress controls, private DNS resolution, and zero public SSH.
@@ -474,10 +898,10 @@
             </p>
           </div>
           <div class="card">
-            <span class="card-tag card-tag--amber">// 03 · Linux &amp; Cloud Automation</span>
-            <h4>Control-Plane Operations &amp; CLI</h4>
+            <span class="card-tag card-tag--amber">// 03 · CI/CD &amp; Cloud Automation</span>
+            <h4>GitHub Actions OIDC &amp; DevSecOps</h4>
             <p>
-              Ubuntu cloud-init bootstrapping, Azure CLI quota/SKU discovery, remote command execution without SSH, and automated deployment via GitHub Actions.
+              Keyless OIDC trust with immutable subjects, dual Managed Identities, automated <code>trivy</code>/<code>checkov</code>/<code>tflint</code> PR gates, drift detection, and control-plane Azure CLI operations.
             </p>
           </div>
           <div class="card">

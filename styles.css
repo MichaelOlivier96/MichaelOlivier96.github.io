@@ -356,6 +356,81 @@ code {
   color: var(--text-secondary);
 }
 
+/* HUD Project Switcher Tabs */
+.project-switcher {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.project-tab {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.28rem;
+  width: 100%;
+  padding: 1.05rem 1.25rem;
+  text-align: left;
+  color: inherit;
+  cursor: pointer;
+  border-radius: var(--radius-md);
+  background: rgba(8, 18, 32, 0.72);
+  border: 1px solid var(--border-hud);
+  transition:
+    transform var(--transition),
+    border-color var(--transition),
+    background-color var(--transition),
+    box-shadow var(--transition);
+}
+
+.project-tab:hover {
+  transform: translateY(-1px);
+  border-color: var(--border-hud-strong);
+  background: rgba(12, 26, 44, 0.88);
+}
+
+.project-tab[aria-selected="true"] {
+  background: linear-gradient(145deg, rgba(12, 28, 48, 0.94), rgba(8, 18, 32, 0.94));
+  border-color: var(--border-hud-strong);
+  box-shadow:
+    0 0 26px rgba(92, 225, 255, 0.14),
+    inset 0 2px 0 var(--accent-cyan);
+}
+
+.project-tab-index {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-amber);
+}
+
+.project-tab[aria-selected="true"] .project-tab-index {
+  color: var(--accent-cyan);
+}
+
+.project-tab-title {
+  font-family: var(--font-ui);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-primary);
+}
+
+.project-tab-meta {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+}
+
+.case-study[hidden] {
+  display: none;
+}
+
 /* Case Study HUD Panel */
 .case-study {
   position: relative;
@@ -899,7 +974,8 @@ code {
   .adr-grid,
   .improvements-grid,
   .capabilities-grid,
-  .proof-grid {
+  .proof-grid,
+  .project-switcher {
     grid-template-columns: 1fr;
   }
 
@@ -919,6 +995,7 @@ code {
 
   .btn,
   .card,
+  .project-tab,
   .proof-card,
   .proof-thumb img,
   .video-play-btn {
