@@ -663,7 +663,7 @@
 
                 <rect x="644" y="196" width="260" height="78" rx="8" fill="#0c1a2c" stroke="#f4b961" stroke-opacity="0.68"/>
                 <text x="660" y="220" font-family="Rajdhani, sans-serif" font-size="15" font-weight="700" fill="#e8f4fc">PostgreSQL 16 Flexible Server</text>
-                <text x="660" y="240" font-family="JetBrains Mono, monospace" font-size="11" fill="#c7ddec">GP_Standard_D2s_v3 · Private IP 10.10.2.4</text>
+                <text x="660" y="240" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#c7ddec">GP_Standard_D2s_v3 · IP 10.10.2.4</text>
                 <text x="660" y="259" font-family="JetBrains Mono, monospace" font-size="10.5" fill="#f4b961">public_network_access_enabled = false</text>
 
                 <!-- Private DNS Zone -->
@@ -679,6 +679,9 @@
                 <line x1="428" y1="274" x2="428" y2="310" stroke="#5ce1ff" stroke-width="1.6" stroke-dasharray="4 4" marker-end="url(#arrowCyan)"/>
               </svg>
             </div>
+            <p class="diagram-note">
+              <strong>Explicit Egress &amp; Backbone Routing:</strong> With <code>default_outbound_access_enabled = false</code> on both subnets, the Web VM reaches OS package mirrors using its <strong>explicit Standard Static Public IP</strong> (rather than implicit Azure SNAT), while PostgreSQL automated backups and WAL archival (<code>:443 Storage</code>) stay private over the Azure backbone via the private subnet&rsquo;s <code>Microsoft.Storage</code> Service Endpoint paired with the DB NSG outbound rule.
+            </p>
           </div>
 
           <!-- Key Engineering Decisions (ADRs) -->

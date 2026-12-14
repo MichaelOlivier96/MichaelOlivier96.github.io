@@ -695,6 +695,21 @@ code {
   height: auto;
 }
 
+.diagram-note {
+  margin: 0.85rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  border-left: 2px solid var(--accent-amber);
+  background: rgba(12, 26, 44, 0.55);
+  font-size: 0.86rem;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.diagram-note strong {
+  color: var(--text-primary);
+}
+
 /* Live Proof Gallery */
 .proof-grid {
   display: grid;
